@@ -1,4 +1,5 @@
 ﻿using Salons_Project.Api.Filters;
+using Salons_Project.Api.Projection.graphql.reviews;
 using Salons_Project.Api.Projection.graphql.salons;
 using Salons_Project.Api.Projection.graphql.users;
 
@@ -25,6 +26,7 @@ public static class GraphqlExtention
                 .AddTypeExtension<SalonQueries>()
                 .AddType<UserType>()
                 .AddType<SalonType>()
+                .AddType<ReviewType>()
             ;
 
 

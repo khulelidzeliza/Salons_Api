@@ -17,6 +17,10 @@ namespace Salons_Project.Application.Features.Users.DeleteUser;
             if (user is null)
                 return Result.Failure(Errors.DoesNotExist()); 
 
+            // Reviews and favorites point at the user without cascade delete, so remove them first
+            _db.Reviews.RemoveRange(_db.Reviews.Where(r => r.UserId == user.Id));
+            _db.Favorites.RemoveRange(_db.Favorites.Where(f => f.UserId == user.Id));
+
             _db.Users.Remove(user);
             await _db.SaveChangesAsync(cancellationToken);
 
