@@ -26,6 +26,7 @@ public sealed class AddProcedureHandler : IRequestHandler<AddProcedureCommand, R
         var procedure = new Procedure
         {
             ProcedureType = req.ProcedureType,
+            Gender = req.Gender,
             Masters = ProcedureFiles.CleanMasters(req.Masters),
             FinishedWorks = await ProcedureFiles.SaveAsync(req.FinishedWorks, ct),
             SalonId = req.SalonId,

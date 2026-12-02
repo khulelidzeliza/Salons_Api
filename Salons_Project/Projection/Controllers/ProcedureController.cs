@@ -25,7 +25,8 @@ public class ProcedureController : Controller
             req.SalonId,
             req.ProcedureType,
             req.Masters,
-            req.FinishedWorks
+            req.FinishedWorks,
+            req.Gender
         );
 
         var result = await _mediator.Send(cmd, ct);
@@ -41,7 +42,8 @@ public class ProcedureController : Controller
             req.ProcedureType,
             req.Masters ?? new(),
             req.KeepFinishedWorks ?? new(),
-            req.NewFinishedWorks ?? new()
+            req.NewFinishedWorks ?? new(),
+            req.Gender
         );
 
         var result = await _mediator.Send(cmd, ct);
