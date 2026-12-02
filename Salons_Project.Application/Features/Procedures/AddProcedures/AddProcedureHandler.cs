@@ -1,7 +1,7 @@
-﻿using MediatR;
-using Microsoft.AspNetCore.Http;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Salons_Project.Application.Common.Interfaces;
+using Salons_Project.Application.Features.Procedures;
 using Salons_Project.Domain.Common.Results;
 using Salons_Project.Domain.Models.Organization;
 
@@ -11,24 +11,23 @@ public sealed class AddProcedureHandler : IRequestHandler<AddProcedureCommand, R
 {
     private readonly IDataContext _db;
 
-    public AddProcedureHandler(IDataContext db)
-    {
-        _db = db;
-    }
+    public AddProcedureHandler(IDataContext db) => _db = db;
 
     public async Task<Result> Handle(AddProcedureCommand req, CancellationToken ct)
     {
-        var salonExists = await _db.Salons.AnyAsync(s => s.Id == req.SalonId, ct);
-        var filepaths = await UploadPictures(req.FinishedWorks);
-
-        if (!salonExists)
+        var salon = await _db.Salons.FirstOrDefaultAsync(s => s.Id == req.SalonId, ct);
+        if (salon is null)
             return Result.Failure(Errors.NotFound("Salon not found."));
+
+        // Only the owner can add procedures to a salon
+        if (salon.UserId != req.userid)
+            return Result.Failure(Errors.Forbidden());
 
         var procedure = new Procedure
         {
             ProcedureType = req.ProcedureType,
-            Masters = req.Masters ?? new(),
-            FinishedWorks = filepaths,
+            Masters = ProcedureFiles.CleanMasters(req.Masters),
+            FinishedWorks = await ProcedureFiles.SaveAsync(req.FinishedWorks, ct),
             SalonId = req.SalonId,
         };
 
@@ -36,29 +35,5 @@ public sealed class AddProcedureHandler : IRequestHandler<AddProcedureCommand, R
         await _db.SaveChangesAsync(ct);
 
         return Result.Success();
-    }
-
-
-    public async Task<List<string>> UploadPictures(List<IFormFile> pics)
-    {
-        var filenames = new List<string>();
-
-        if (pics is null || pics.Count == 0) return filenames;
-
-        var upload = Path.Combine(Directory.GetCurrentDirectory(), "uploads", "procedures");
-        Directory.CreateDirectory(upload);
-
-        foreach (var pic in pics)
-        {
-            if (pic.Length == 0) continue;
-
-            var file = $"{Guid.NewGuid()}{Path.GetExtension(pic.FileName)}";
-            var path = Path.Combine(upload, file);
-
-            using var stream = new FileStream(path, FileMode.Create);
-            await pics[0].CopyToAsync(stream);
-            filenames.Add($"/uploads/procedures/{file}");
-        }
-        return filenames;
     }
 }
