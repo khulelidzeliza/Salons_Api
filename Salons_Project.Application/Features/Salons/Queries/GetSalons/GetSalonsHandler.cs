@@ -14,7 +14,7 @@ public sealed class GetSalonsHandler : IRequestHandler<GetSalonsQueryable, IQuer
 
     public Task<IQueryable<Salon>> Handle(GetSalonsQueryable req, CancellationToken cancellationToken)
     {
-        IQueryable<Salon> query = _db.Salons.OrderByDescending(s => s.CreatedAt).ToList().AsQueryable();
+        IQueryable<Salon> query = _db.Salons.OrderByDescending(s => s.CreatedAt);
 
         return Task.FromResult(query);
     }
