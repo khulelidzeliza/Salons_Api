@@ -13,7 +13,6 @@ public class MasterProfileConfiguration : IEntityTypeConfiguration<MasterProfile
         builder.Property(m => m.Bio).HasMaxLength(2000);
         builder.Property(m => m.InstagramLink).HasMaxLength(255);
 
-        // One profile per user; deleting the user deletes the profile (and its history + portfolio)
         builder.HasOne(m => m.User)
             .WithOne(u => u.MasterProfile)
             .HasForeignKey<MasterProfile>(m => m.UserId)
@@ -35,8 +34,6 @@ public class MasterWorkplaceConfiguration : IEntityTypeConfiguration<MasterWorkP
             .HasForeignKey(w => w.MasterProfileId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // NoAction: SQL Server refuses a second cascade path (user → salon → workplace).
-        // DeleteSalon / DeleteUser clear SalonId first; SalonName keeps the history readable.
         builder.HasOne(w => w.Salon)
             .WithMany(s => s.Team)
             .HasForeignKey(w => w.SalonId)
@@ -55,7 +52,6 @@ public class MasterWorkConfiguration : IEntityTypeConfiguration<MasterWork>
             .HasForeignKey(w => w.MasterProfileId)
             .OnDelete(DeleteBehavior.Cascade);
 
-        // Same reason as above
         builder.HasOne(w => w.Salon)
             .WithMany()
             .HasForeignKey(w => w.SalonId)
