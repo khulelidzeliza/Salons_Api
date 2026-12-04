@@ -8,6 +8,8 @@ public class SalonType : ObjectType<Salon>
 {
     protected override void Configure(IObjectTypeDescriptor<Salon> descriptor)
     {
+        descriptor.Ignore(s => s.Team);
+        
         descriptor.Field(s => s.Id);
         descriptor.Field(s => s.GeorgianName);
         descriptor.Field(s => s.Location);

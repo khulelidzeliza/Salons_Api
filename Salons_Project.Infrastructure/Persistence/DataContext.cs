@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Salons_Project.Application.Common.Interfaces;
 using Salons_Project.Domain.Models.Auth;
 using Salons_Project.Domain.Models.Content;
+using Salons_Project.Domain.Models.Masters;
 using Salons_Project.Domain.Models.Organization;
 using Salons_Project.Domain.Models.Users;
 
@@ -23,6 +24,9 @@ public class DataContext : DbContext, IDataContext
     public DbSet<Procedure> Procedures => Set<Procedure>();
 
     public DbSet<Salon> Salons => Set<Salon>();
+    public DbSet<MasterProfile> MasterProfiles => Set<MasterProfile>();
+    public DbSet<MasterWorkPlace> MasterWorkplaces => Set<MasterWorkPlace>();
+    public DbSet<MasterWork> MasterWorks => Set<MasterWork>();
 
     public DataContext(DbContextOptions<DataContext> options) : base(options) { }
 

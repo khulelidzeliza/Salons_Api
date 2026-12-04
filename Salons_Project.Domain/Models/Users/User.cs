@@ -5,6 +5,7 @@ using Salons_Project.Domain.Common.ValueObjects.Users;
 using Salons_Project.Domain.Enums.User;
 using Salons_Project.Domain.Models.Auth;
 using Salons_Project.Domain.Models.Content;
+using Salons_Project.Domain.Models.Masters;
 using Salons_Project.Domain.Models.Organization;
 
 namespace Salons_Project.Domain.Models.Users;
@@ -18,13 +19,15 @@ public class User : BaseEntity
     public string? PhoneNumber { get; set; }
     public bool IsVerified { get; set; } = false;
     public string? City { get; set; }
+    public string? ProfilePicture { get; set; }
     public Roles Role { get; set; } = Roles.User;
     public Genders Gender { get; set; } = Genders.Other;
+    
     public List<Salon> Salons { get; set; } = new();
     public List<Review> Reviews { get; set; } = new();
     public List<Favorite> Favorites { get; set; } = new();
     public List<int> FavoritedSalons { get; private set; } = new();
-
+    public MasterProfile? MasterProfile { get; set; }
     public EmailVerification EmailVerification { get; private set; }
     public PasswordVerification PasswordEmailVerification { get; private set; } 
     private User() { }

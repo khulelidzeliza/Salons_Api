@@ -1,6 +1,7 @@
 ﻿using Salons_Project.Domain.Common;
 using Salons_Project.Domain.Enums.Organization;
 using Salons_Project.Domain.Models.Content;
+using Salons_Project.Domain.Models.Masters;
 using Salons_Project.Domain.Models.Users;
 
 namespace Salons_Project.Domain.Models.Organization;
@@ -24,4 +25,5 @@ public class Salon : BaseEntity
     public List<string> Pictures { get; set; } = new();
     public List<Favorite> Favorites { get; set; } = new();
     public List<Procedure> Procedures { get; set; } = new();
+    public List<MasterWorkPlace> Team { get; set; }
 }

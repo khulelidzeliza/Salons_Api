@@ -18,6 +18,12 @@ namespace Salons_Project.Application.Features.Organization.DeleteSalon;
             
             if(salonexists == null)  return Result.Failure(Errors.NotFound("Salon not found."));
 
+            // Masters' history / portfolio keep the salon's name but lose the link
+            foreach (var w in _db.MasterWorkplaces.Where(x => x.SalonId == salonexists.Id))
+                w.SalonId = null;
+            foreach (var w in _db.MasterWorks.Where(x => x.SalonId == salonexists.Id))
+                w.SalonId = null;
+
             _db.Salons.Remove(salonexists);
             await _db.SaveChangesAsync();
             return Result.Success();

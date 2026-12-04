@@ -21,6 +21,12 @@ namespace Salons_Project.Application.Features.Users.DeleteUser;
             _db.Reviews.RemoveRange(_db.Reviews.Where(r => r.UserId == user.Id));
             _db.Favorites.RemoveRange(_db.Favorites.Where(f => f.UserId == user.Id));
 
+            // Masters' history / portfolio keep the salon's name but lose the link
+            foreach (var w in _db.MasterWorkplaces.Where(x => x.Salon != null && x.Salon.UserId == user.Id))
+                w.SalonId = null;
+            foreach (var w in _db.MasterWorks.Where(x => x.Salon != null && x.Salon.UserId == user.Id))
+                w.SalonId = null;
+
             _db.Users.Remove(user);
             await _db.SaveChangesAsync(cancellationToken);
 

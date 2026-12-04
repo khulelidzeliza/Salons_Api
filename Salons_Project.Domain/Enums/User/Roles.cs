@@ -4,5 +4,6 @@ public enum Roles
 {
     User,
     Organizator,
-    Admin
+    Master,
+    Admin,
 }

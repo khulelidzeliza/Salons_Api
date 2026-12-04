@@ -24,6 +24,7 @@ public sealed class UserType : ObjectType<User>
         descriptor.Ignore(e => e.Password);
         descriptor.Ignore(e => e.EmailVerification);
         descriptor.Ignore(e => e.PasswordEmailVerification);
+        descriptor.Ignore(e => e.MasterProfile);
     }
 }
 
