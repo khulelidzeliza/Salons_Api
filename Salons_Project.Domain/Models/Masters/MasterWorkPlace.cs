@@ -7,7 +7,8 @@ public class MasterWorkPlace : BaseEntity
 {
     public int MasterProfileId { get; set; }
     public MasterProfile MasterProfile { get; set; }
-    
+    public string SalonName { get; set; } = string.Empty;
+
     public int? SalonId { get; set; }
     public Salon Salon { get; set; }
     public string? Position { get; set; }

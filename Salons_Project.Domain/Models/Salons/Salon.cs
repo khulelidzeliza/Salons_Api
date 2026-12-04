@@ -25,5 +25,5 @@ public class Salon : BaseEntity
     public List<string> Pictures { get; set; } = new();
     public List<Favorite> Favorites { get; set; } = new();
     public List<Procedure> Procedures { get; set; } = new();
-    public List<MasterWorkPlace> Team { get; set; }
+    public List<MasterWorkPlace> Team { get; set; } = new();
 }

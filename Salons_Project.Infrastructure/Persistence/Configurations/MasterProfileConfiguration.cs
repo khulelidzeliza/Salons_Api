@@ -27,7 +27,7 @@ public class MasterWorkplaceConfiguration : IEntityTypeConfiguration<MasterWorkP
     {
         builder.HasKey(w => w.Id);
         builder.Ignore(w => w.IsCurrent);
-
+        builder.Property(w => w.SalonName).IsRequired().HasMaxLength(120);
         builder.Property(w => w.Position).HasMaxLength(120);
 
         builder.HasOne(w => w.MasterProfile)

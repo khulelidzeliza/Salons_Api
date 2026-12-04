@@ -11,12 +11,12 @@ public class MasterProfile : BaseEntity
     
     public string? Bio { get; set; }
     public int YearsOfExperience { get; set; }
-    
-    public List<ProcedureType>  Specialties { get; set; }
+
+    public List<ProcedureType> Specialties { get; set; } = new();
     public string? InstagramLink { get; set; }
     public bool IsOpenToWork { get; set; }
-    public List<MasterWorkPlace> WorkPlaces  { get; set; }
-    public List<MasterWork> Works  { get; set; }
+    public List<MasterWorkPlace> WorkPlaces  { get; set; } = new();
+    public List<MasterWork> Works  { get; set; } = new();
     
     
 }

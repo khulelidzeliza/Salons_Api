@@ -10,7 +10,7 @@ public class MasterWork : BaseEntity
     public MasterProfile MasterProfile { get; set; }
     
     public ProcedureType ProcedureType  { get; set; }
-    public List<string> Pictures { get; set; }    
+    public List<string> Pictures { get; set; } = new();
     public int? SalonId { get; set; }
     public Salon Salon { get; set; }
     
