@@ -6,6 +6,7 @@ using Salons_Project.Infrastructure.Smtp;
 using Microsoft.Extensions.Configuration;
 using Microsoft.EntityFrameworkCore;
 using Salons_Project.Application.Features.Upload_Picture;
+using Salons_Project.Application.Common.Options;
 
 namespace Salons_Project.Infrastructure;
 
@@ -19,6 +20,8 @@ public static class DependencyInjection
 
         var jwt = config.GetSection("Jwt").Get<JwtSettings>()!;
         services.AddSingleton(jwt);
+
+        services.AddSingleton(config.GetSection("Auth").Get<AuthOptions>() ?? new AuthOptions());
 
         services.AddScoped<IEmailTemplatesService, EmailTemplateService>();
         services.AddScoped<ISmtpService , SmtpService>();

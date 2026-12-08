@@ -28,18 +28,23 @@ public static class ServerExtensions
         services.AddJwtAuth(config);
         services.AddControllers();
         services.AddSwaggerGen();
-        services.AddServerCors();
+        services.AddServerCors(config);
 
         return services;
     }
 
-    private static IServiceCollection AddServerCors(this IServiceCollection services)
+    private static IServiceCollection AddServerCors(this IServiceCollection services, IConfiguration config)
     {
+        // "Cors:Origins" in appsettings — add the hosted front-end's address there
+        var origins = config.GetSection("Cors:Origins").Get<string[]>() is { Length: > 0 } list
+            ? list
+            : new[] { "http://localhost:4200" };
+
         services.AddCors(cors =>
         {
             cors.AddDefaultPolicy(policy =>
             {
-                policy.WithOrigins("http://localhost:4200")
+                policy.WithOrigins(origins)
                     .AllowCredentials()
                     .AllowAnyHeader()
                     .AllowAnyMethod();

@@ -1,11 +1,20 @@
 using Microsoft.Extensions.FileProviders;
+using Microsoft.EntityFrameworkCore;
 using Salons_Project.Api.Extensions.Core;
+using Salons_Project.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddServer (builder.Configuration);
 
 var app = builder.Build();
+
+// On a new server: create / update the database tables from the migrations
+if (app.Configuration.GetValue<bool>("Database:MigrateOnStartup"))
+{
+    using var scope = app.Services.CreateScope();
+    scope.ServiceProvider.GetRequiredService<DataContext>().Database.Migrate();
+}
 
 app.UseApplication();
 
@@ -20,6 +29,3 @@ app.UseStaticFiles(new StaticFileOptions
         ctx.Context.Response.Headers.CacheControl = "public, max-age=31536000, immutable"
 });
 app.Run();
-
-
-

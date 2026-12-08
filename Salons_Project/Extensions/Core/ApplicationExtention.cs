@@ -21,12 +21,7 @@ public static class ApplicationExtensions
 
         app.UseHttpsRedirection();
 
-        app.UseStaticFiles(new StaticFileOptions
-        {
-            FileProvider = new PhysicalFileProvider(
-               System.IO.Path.Combine(Directory.GetCurrentDirectory(), "uploads")),
-            RequestPath = "/uploads"
-        });
+        // /uploads is served in Program.cs (it also creates the folder on a fresh server)
         app.UseJwtAuth();
 
         app.MapControllers();
